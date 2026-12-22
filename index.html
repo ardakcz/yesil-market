@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeşil Market — Ramazan Bey Mahalle Manavı | Online Sipariş</title>
+  <meta name="description" content="Mahalle manavı Yeşil Market: taze meyve ve sebzeler kilo fiyatıyla, eve teslim. 500 TL ve üzeri siparişlerde teslimat ücretsiz.">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <div class="teslimat-bandi" role="status">
+    🚚 500 TL ve üzeri siparişlerde TESLİMAT ÜCRETSİZ · 500 TL altına 50 TL teslimat ücreti
+  </div>
+
+  <header class="ust-bant">
+    <div class="kapsayici ust-bant-ic">
+      <a class="marka" href="index.html">
+        <span class="marka-logo" aria-hidden="true">🥬</span>
+        <span>
+          <span class="marka-baslik">Yeşil Market</span>
+          <span class="marka-alt">Ramazan Bey · Mahalle Manavı</span>
+        </span>
+      </a>
+
+      <nav aria-label="Ana menü">
+        <ul class="ana-menu">
+          <li><a href="index.html" aria-current="page">🛒 Ürünler</a></li>
+          <li>
+            <a href="sepet.html">
+              🧺 Sepetim <span class="sepet-rozet" id="menu-sepet-sayi">2</span>
+            </a>
+          </li>
+          <li><a href="giris-kayit.html">👤 Giriş / Kayıt</a></li>
+          <li><a href="yonetim.html">⚙️ Manav Paneli</a></li>
+          <li>
+            <button type="button" class="yazi-boyut-btn" id="yazi-buyut-btn" aria-pressed="false">
+              A+ Yazıyı Büyüt
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="kahraman">
+    <div class="kapsayici">
+      <h1>Günlük Taze Meyve ve Sebze Kapınızda</h1>
+      <p>
+        Telefonla karışıklık olmadan, kilo fiyatlarını netçe görerek sepetinizi oluşturun.
+        Ramazan Bey siparişinizi aynı gün mahalle içine teslim eder.
+      </p>
+    </div>
+  </section>
+
+  <main class="kapsayici">
+    <!-- Arama ve Kategori Filtresi (PHP GET parametreleri ile uyumlu: ?q=...&kategori=...) -->
+    <form class="arama-kutusu" action="index.php" method="GET" role="search" aria-label="Ürün arama ve filtreleme">
+      <div class="form-grup">
+        <label for="arama-girdi">Ürün Ara</label>
+        <input class="form-kontrol" type="search" id="arama-girdi" name="q" placeholder="Örn: domates, elma, salatalık...">
+      </div>
+
+      <div class="form-grup">
+        <label for="kategori-sec">Kategori</label>
+        <select class="form-kontrol" id="kategori-sec" name="kategori">
+          <option value="">Tüm Ürünler</option>
+          <option value="sebze">Sebzeler</option>
+          <option value="meyve">Meyveler</option>
+          <option value="yesillik">Yeşillikler</option>
+        </select>
+      </div>
+
+      <div class="form-grup">
+        <label for="sirala-sec">Sırala</label>
+        <select class="form-kontrol" id="sirala-sec" name="sirala">
+          <option value="ad">Ada Göre (A-Z)</option>
+          <option value="fiyat_artan">Fiyat: Ucuzdan Pahalıya</option>
+          <option value="fiyat_azalan">Fiyat: Pahalıdan Ucuza</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-ana">🔍 Ara</button>
+    </form>
+
+    <div id="onizleme-bildirim" class="bildirim" hidden role="status" aria-live="polite"></div>
+
+    <!-- Ürün Kartları (PHP while/foreach döngüsüyle basılacak şablon) -->
+    <section aria-labelledby="urunler-baslik">
+      <h2 id="urunler-baslik">Bugünün Taze Ürünleri</h2>
+
+      <div class="urun-izgara" id="urun-listesi">
+        <!-- Ürün 1: Müşteri dosyası örneği -->
+        <article class="urun-karti" data-kategori="sebze" data-ad="domates">
+          <div class="urun-gorsel" role="img" aria-label="Taze tarla domatesi">🍅</div>
+          <div class="urun-ust">
+            <h3 class="urun-adi">Domates</h3>
+            <span class="urun-kategori">Sebze</span>
+          </div>
+          <p class="urun-fiyat">45 TL / kg</p>
+          <p class="urun-aciklama">Sulu, kokulu günlük tarla domatesi.</p>
+          <form class="sepet-formu" action="sepet-islem.php" method="POST">
+            <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+            <input type="hidden" name="urun_id" value="1">
+            <input type="hidden" name="urun_ad" value="Domates">
+            <input type="hidden" name="birim_fiyat" value="45">
+            <label for="kg-1" class="sr-only" style="position:absolute;left:-9999px;">Domates miktarı (kg)</label>
+            <select id="kg-1" name="miktar_kg" class="form-kontrol">
+              <option value="0.5">0,5 kg</option>
+              <option value="1" selected>1 kg</option>
+              <option value="2">2 kg</option>
+              <option value="3">3 kg</option>
+            </select>
+            <button type="submit" class="btn btn-ana">➕ Sepete Ekle</button>
+          </form>
+        </article>
+
+        <!-- Ürün 2: Müşteri dosyası örneği -->
+        <article class="urun-karti" data-kategori="sebze" data-ad="salatalık">
+          <div class="urun-gorsel" role="img" aria-label="Çıtır köy salatalığı">🥒</div>
+          <div class="urun-ust">
+            <h3 class="urun-adi">Salatalık</h3>
+            <span class="urun-kategori">Sebze</span>
+          </div>
+          <p class="urun-fiyat">35 TL / kg</p>
+          <p class="urun-aciklama">İnce kabuklu, taze çıtır salatalık.</p>
+          <form class="sepet-formu" action="sepet-islem.php" method="POST">
+            <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+            <input type="hidden" name="urun_id" value="2">
+            <input type="hidden" name="urun_ad" value="Salatalık">
+            <input type="hidden" name="birim_fiyat" value="35">
+            <label for="kg-2" style="position:absolute;left:-9999px;">Salatalık miktarı (kg)</label>
+            <select id="kg-2" name="miktar_kg" class="form-kontrol">
+              <option value="0.5">0,5 kg</option>
+              <option value="1" selected>1 kg</option>
+              <option value="2">2 kg</option>
+              <option value="3">3 kg</option>
+            </select>
+            <button type="submit" class="btn btn-ana">➕ Sepete Ekle</button>
+          </form>
+        </article>
+
+        <!-- Ürün 3: Müşteri dosyası örneği -->
+        <article class="urun-karti" data-kategori="meyve" data-ad="elma amasya">
+          <div class="urun-gorsel" role="img" aria-label="Amasya elması">🍎</div>
+          <div class="urun-ust">
+            <h3 class="urun-adi">Elma (Amasya)</h3>
+            <span class="urun-kategori">Meyve</span>
+          </div>
+          <p class="urun-fiyat">60 TL / kg</p>
+          <p class="urun-aciklama">Kıtır kıtır, mis kokulu Amasya elması.</p>
+          <form class="sepet-formu" action="sepet-islem.php" method="POST">
+            <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+            <input type="hidden" name="urun_id" value="3">
+            <input type="hidden" name="urun_ad" value="Elma (Amasya)">
+            <input type="hidden" name="birim_fiyat" value="60">
+            <label for="kg-3" style="position:absolute;left:-9999px;">Elma miktarı (kg)</label>
+            <select id="kg-3" name="miktar_kg" class="form-kontrol">
+              <option value="0.5">0,5 kg</option>
+              <option value="1" selected>1 kg</option>
+              <option value="2">2 kg</option>
+              <option value="3">3 kg</option>
+            </select>
+            <button type="submit" class="btn btn-ana">➕ Sepete Ekle</button>
+          </form>
+        </article>
+
+        <!-- Ürün 4 -->
+        <article class="urun-karti" data-kategori="sebze" data-ad="patates">
+          <div class="urun-gorsel" role="img" aria-label="Yemeklik patates">🥔</div>
+          <div class="urun-ust">
+            <h3 class="urun-adi">Patates</h3>
+            <span class="urun-kategori">Sebze</span>
+          </div>
+          <p class="urun-fiyat">25 TL / kg</p>
+          <p class="urun-aciklama">Kızartmalık ve yemeklik sarı patates.</p>
+          <form class="sepet-formu" action="sepet-islem.php" method="POST">
+            <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+            <input type="hidden" name="urun_id" value="4">
+            <input type="hidden" name="urun_ad" value="Patates">
+            <input type="hidden" name="birim_fiyat" value="25">
+            <label for="kg-4" style="position:absolute;left:-9999px;">Patates miktarı (kg)</label>
+            <select id="kg-4" name="miktar_kg" class="form-kontrol">
+              <option value="1" selected>1 kg</option>
+              <option value="2">2 kg</option>
+              <option value="3">3 kg</option>
+              <option value="5">5 kg</option>
+            </select>
+            <button type="submit" class="btn btn-ana">➕ Sepete Ekle</button>
+          </form>
+        </article>
+
+        <!-- Ürün 5 -->
+        <article class="urun-karti" data-kategori="meyve" data-ad="portakal finike">
+          <div class="urun-gorsel" role="img" aria-label="Finike portakalı">🍊</div>
+          <div class="urun-ust">
+            <h3 class="urun-adi">Portakal (Finike)</h3>
+            <span class="urun-kategori">Meyve</span>
+          </div>
+          <p class="urun-fiyat">48 TL / kg</p>
+          <p class="urun-aciklama">Bol sulu, sıkmalık ve sofralık portakal.</p>
+          <form class="sepet-formu" action="sepet-islem.php" method="POST">
+            <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+            <input type="hidden" name="urun_id" value="5">
+            <input type="hidden" name="urun_ad" value="Portakal (Finike)">
+            <input type="hidden" name="birim_fiyat" value="48">
+            <label for="kg-5" style="position:absolute;left:-9999px;">Portakal miktarı (kg)</label>
+            <select id="kg-5" name="miktar_kg" class="form-kontrol">
+              <option value="1" selected>1 kg</option>
+              <option value="2">2 kg</option>
+              <option value="3">3 kg</option>
+            </select>
+            <button type="submit" class="btn btn-ana">➕ Sepete Ekle</button>
+          </form>
+        </article>
+
+        <!-- Ürün 6 -->
+        <article class="urun-karti" data-kategori="yesillik" data-ad="ıspanak">
+          <div class="urun-gorsel" role="img" aria-label="Taze ıspanak">🥬</div>
+          <div class="urun-ust">
+            <h3 class="urun-adi">Ispanak</h3>
+            <span class="urun-kategori">Yeşillik</span>
+          </div>
+          <p class="urun-fiyat">40 TL / kg</p>
+          <p class="urun-aciklama">Sabah halden gelen taze, temiz ıspanak.</p>
+          <form class="sepet-formu" action="sepet-islem.php" method="POST">
+            <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+            <input type="hidden" name="urun_id" value="6">
+            <input type="hidden" name="urun_ad" value="Ispanak">
+            <input type="hidden" name="birim_fiyat" value="40">
+            <label for="kg-6" style="position:absolute;left:-9999px;">Ispanak miktarı (kg)</label>
+            <select id="kg-6" name="miktar_kg" class="form-kontrol">
+              <option value="0.5">0,5 kg</option>
+              <option value="1" selected>1 kg</option>
+              <option value="2">2 kg</option>
+            </select>
+            <button type="submit" class="btn btn-ana">➕ Sepete Ekle</button>
+          </form>
+        </article>
+      </div>
+
+      <!-- Sayfalama Şablonu (Hafta 14 kontrol listesi: arama + sayfalama) -->
+      <nav class="sayfalama" aria-label="Sayfa numaraları">
+        <span class="aktif" aria-current="page">1</span>
+        <a href="index.php?sayfa=2">2</a>
+        <a href="index.php?sayfa=2">Sonraki Sayfa →</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-ic">
+      <div>
+        <strong>Yeşil Market — Ramazan Bey Mahalle Manavı</strong>
+        <p>Her gün 08:30 – 20:30 arası mahalleye eve teslim.</p>
+      </div>
+      <div>
+        <p>Tasarım: Arda Kaçmaz · Takım Leylak (İnternet Programcılığı I)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="sepet-onizleme.js"></script>
+</body>
+</html>
