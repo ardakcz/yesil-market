@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sepetim ve Sipariş | Yeşil Market</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <div class="teslimat-bandi" role="status">
+    🚚 500 TL ve üzeri siparişlerde TESLİMAT ÜCRETSİZ · 500 TL altına 50 TL teslimat ücreti
+  </div>
+
+  <header class="ust-bant">
+    <div class="kapsayici ust-bant-ic">
+      <a class="marka" href="index.html">
+        <span class="marka-logo" aria-hidden="true">🥬</span>
+        <span>
+          <span class="marka-baslik">Yeşil Market</span>
+          <span class="marka-alt">Ramazan Bey · Mahalle Manavı</span>
+        </span>
+      </a>
+      <nav aria-label="Ana menü">
+        <ul class="ana-menu">
+          <li><a href="index.html">🛒 Ürünler</a></li>
+          <li><a href="sepet.html" aria-current="page">🧺 Sepetim <span class="sepet-rozet" id="menu-sepet-sayi">2</span></a></li>
+          <li><a href="giris-kayit.html">👤 Giriş / Kayıt</a></li>
+          <li><a href="yonetim.html">⚙️ Manav Paneli</a></li>
+          <li><button type="button" class="yazi-boyut-btn" id="yazi-buyut-btn" aria-pressed="false">A+ Yazıyı Büyüt</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici">
+    <h1>Sepetim ve Teslimat Bilgileri</h1>
+    <p>Sepetiniz oturumda (<code>$_SESSION['sepet']</code>) güvenle saklanır. Siparişi onayladığınızda veritabanına kaydedilir.</p>
+
+    <div class="sepet-duzen">
+      <!-- Sol: Sepet Ürünleri Tablosu -->
+      <section class="panel" aria-labelledby="sepet-tablo-baslik">
+        <h2 id="sepet-tablo-baslik" style="margin-top:0;">Seçtiğiniz Ürünler</h2>
+
+        <div class="tablo-sarici">
+          <table class="veri-tablosu">
+            <thead>
+              <tr>
+                <th scope="col">Ürün</th>
+                <th scope="col">Kilo Fiyatı</th>
+                <th scope="col">Miktar (kg)</th>
+                <th scope="col">Ara Toplam</th>
+                <th scope="col">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="sepet-govde">
+              <!-- Müşteri dosyasındaki örnek sepet: 2 kg Domates + 1 kg Elma = 150 TL + 50 TL = 200 TL -->
+              <tr>
+                <td><strong>Domates</strong></td>
+                <td>45 TL/kg</td>
+                <td>2 kg</td>
+                <td><strong>90 TL</strong></td>
+                <td>
+                  <form action="sepet-sil.php" method="POST">
+                    <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+                    <input type="hidden" name="urun_id" value="1">
+                    <button type="submit" class="btn btn-tehlike" data-sil-id="1">Çıkar</button>
+                  </form>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Elma (Amasya)</strong></td>
+                <td>60 TL/kg</td>
+                <td>1 kg</td>
+                <td><strong>60 TL</strong></td>
+                <td>
+                  <form action="sepet-sil.php" method="POST">
+                    <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+                    <input type="hidden" name="urun_id" value="3">
+                    <button type="submit" class="btn btn-tehlike" data-sil-id="3">Çıkar</button>
+                  </form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top:1.25rem;">
+          <a class="btn btn-ikincil" href="index.html">← Alışverişe Devam Et</a>
+        </p>
+      </section>
+
+      <!-- Sağ: Toplam Hesabı ve Sipariş Onay Formu -->
+      <aside class="panel" aria-labelledby="ozet-baslik">
+        <h2 id="ozet-baslik" style="margin-top:0;">Sipariş Özeti</h2>
+
+        <div class="ozet-satir">
+          <span>Ürünler Toplamı</span>
+          <strong id="urun-toplam">150 TL</strong>
+        </div>
+        <div class="ozet-satir">
+          <span>Teslimat Ücreti</span>
+          <strong id="teslimat-ucreti">50 TL</strong>
+        </div>
+        <div class="ozet-toplam">
+          <span>Genel Toplam</span>
+          <span id="genel-toplam">200 TL</span>
+        </div>
+
+        <div class="teslimat-bilgi-kutu" id="teslimat-durum">
+          Ücretsiz teslimat için sepetinize <strong>350 TL</strong> daha ürün ekleyebilirsiniz.
+        </div>
+
+        <form action="siparis-ver.php" method="POST">
+          <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+
+          <div class="form-grup" style="margin-bottom:1rem;">
+            <label for="ad-soyad">Adınız Soyadınız</label>
+            <input class="form-kontrol" type="text" id="ad-soyad" name="ad_soyad" required placeholder="Örn: Ayşe Yılmaz">
+          </div>
+
+          <div class="form-grup" style="margin-bottom:1rem;">
+            <label for="telefon">Telefon Numaranız</label>
+            <input class="form-kontrol" type="tel" id="telefon" name="telefon" required placeholder="05XX XXX XX XX">
+          </div>
+
+          <div class="form-grup" style="margin-bottom:1rem;">
+            <label for="adres">Teslimat Adresi (Mahalle, Sokak, Daire)</label>
+            <textarea class="form-kontrol" id="adres" name="adres" rows="3" required placeholder="Örn: Çınar Mah. 4. Sokak No:12 Daire:3"></textarea>
+          </div>
+
+          <div class="form-grup" style="margin-bottom:1.25rem;">
+            <label for="not">Ramazan Bey'e Not (İsteğe Bağlı)</label>
+            <input class="form-kontrol" type="text" id="not" name="siparis_notu" placeholder="Örn: Zile basın, kapıda ödeme">
+          </div>
+
+          <button type="submit" class="btn btn-ana" style="width:100%;">✅ Siparişi Onayla</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-ic">
+      <div><strong>Yeşil Market — Ramazan Bey Mahalle Manavı</strong></div>
+      <div>Tasarım: Arda Kaçmaz · Takım Leylak</div>
+    </div>
+  </footer>
+
+  <script src="sepet-onizleme.js"></script>
+</body>
+</html>
