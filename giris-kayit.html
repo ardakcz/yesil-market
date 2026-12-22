@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş Yap ve Kayıt Ol | Yeşil Market</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <div class="teslimat-bandi">
+    🚚 500 TL ve üzeri siparişlerde TESLİMAT ÜCRETSİZ · 500 TL altına 50 TL teslimat ücreti
+  </div>
+
+  <header class="ust-bant">
+    <div class="kapsayici ust-bant-ic">
+      <a class="marka" href="index.html">
+        <span class="marka-logo" aria-hidden="true">🥬</span>
+        <span>
+          <span class="marka-baslik">Yeşil Market</span>
+          <span class="marka-alt">Ramazan Bey · Mahalle Manavı</span>
+        </span>
+      </a>
+      <nav aria-label="Ana menü">
+        <ul class="ana-menu">
+          <li><a href="index.html">🛒 Ürünler</a></li>
+          <li><a href="sepet.html">🧺 Sepetim</a></li>
+          <li><a href="giris-kayit.html" aria-current="page">👤 Giriş / Kayıt</a></li>
+          <li><a href="yonetim.html">⚙️ Manav Paneli</a></li>
+          <li><button type="button" class="yazi-boyut-btn" id="yazi-buyut-btn" aria-pressed="false">A+ Yazıyı Büyüt</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici">
+    <h1>Hesabınıza Giriş Yapın veya Üye Olun</h1>
+    <p>Adresinizi her seferinde tekrar yazmamak ve geçmiş siparişlerinizi görmek için hesabınızı kullanabilirsiniz.</p>
+
+    <div class="iki-kart">
+      <!-- Giriş Formu -->
+      <section class="panel" aria-labelledby="giris-baslik">
+        <h2 id="giris-baslik" style="margin-top:0;">Giriş Yap</h2>
+        <form action="giris.php" method="POST">
+          <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+
+          <div class="form-grup" style="margin-bottom:1rem;">
+            <label for="giris-eposta">E-posta Adresiniz</label>
+            <input class="form-kontrol" type="email" id="giris-eposta" name="eposta" required autocomplete="email">
+          </div>
+
+          <div class="form-grup" style="margin-bottom:1.25rem;">
+            <label for="giris-sifre">Şifreniz</label>
+            <input class="form-kontrol" type="password" id="giris-sifre" name="sifre" required autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn btn-ana" style="width:100%;">Giriş Yap</button>
+        </form>
+      </section>
+
+      <!-- Kayıt Formu (PHP: password_hash ile saklanacak) -->
+      <section class="panel" aria-labelledby="kayit-baslik">
+        <h2 id="kayit-baslik" style="margin-top:0;">Yeni Üyelik Oluştur</h2>
+        <form action="kayit.php" method="POST">
+          <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+
+          <div class="form-grup" style="margin-bottom:1rem;">
+            <label for="kayit-ad">Adınız Soyadınız</label>
+            <input class="form-kontrol" type="text" id="kayit-ad" name="ad_soyad" required autocomplete="name">
+          </div>
+
+          <div class="form-grup" style="margin-bottom:1rem;">
+            <label for="kayit-eposta">E-posta Adresiniz</label>
+            <input class="form-kontrol" type="email" id="kayit-eposta" name="eposta" required autocomplete="email">
+          </div>
+
+          <div class="form-grup" style="margin-bottom:1rem;">
+            <label for="kayit-telefon">Telefon Numaranız</label>
+            <input class="form-kontrol" type="tel" id="kayit-telefon" name="telefon" required autocomplete="tel">
+          </div>
+
+          <div class="form-grup" style="margin-bottom:1.25rem;">
+            <label for="kayit-sifre">Şifre Belirleyin (En az 6 karakter)</label>
+            <input class="form-kontrol" type="password" id="kayit-sifre" name="sifre" minlength="6" required autocomplete="new-password">
+          </div>
+
+          <button type="submit" class="btn btn-ana" style="width:100%;">Kayıt Ol</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-ic">
+      <div><strong>Yeşil Market — Ramazan Bey Mahalle Manavı</strong></div>
+      <div>Tasarım: Arda Kaçmaz · Takım Leylak</div>
+    </div>
+  </footer>
+
+  <script src="sepet-onizleme.js"></script>
+</body>
+</html>
