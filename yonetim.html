@@ -160,6 +160,7 @@
                 <th scope="col">Ürün</th>
                 <th scope="col">Kategori</th>
                 <th scope="col">Fiyat / Durum Güncelle</th>
+                <th scope="col">Sil</th>
               </tr>
             </thead>
             <tbody>
@@ -175,6 +176,13 @@
                     <button type="submit" name="fiyat_guncelle" value="1" class="btn btn-ikincil">Güncelle</button>
                   </form>
                 </td>
+                <td>
+                  <form action="yonetim.php" method="post" style="margin:0;">
+                    <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+                    <input type="hidden" name="urun_id" value="1">
+                    <button type="submit" name="urun_sil" value="1" class="btn btn-tehlike">Sil</button>
+                  </form>
+                </td>
               </tr>
               <tr>
                 <td><strong>Salatalık</strong></td>
@@ -188,6 +196,13 @@
                     <button type="submit" name="fiyat_guncelle" value="1" class="btn btn-ikincil">Güncelle</button>
                   </form>
                 </td>
+                <td>
+                  <form action="yonetim.php" method="post" style="margin:0;">
+                    <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+                    <input type="hidden" name="urun_id" value="2">
+                    <button type="submit" name="urun_sil" value="1" class="btn btn-tehlike">Sil</button>
+                  </form>
+                </td>
               </tr>
               <tr>
                 <td><strong>Elma (Amasya)</strong></td>
@@ -199,6 +214,13 @@
                     <input class="form-kontrol" type="number" name="kilo_fiyati" step="0.5" min="0.5" value="60" style="max-width:120px;" aria-label="Elma kilo fiyatı"> TL
                     <label><input type="checkbox" name="aktif" checked> Aktif</label>
                     <button type="submit" name="fiyat_guncelle" value="1" class="btn btn-ikincil">Güncelle</button>
+                  </form>
+                </td>
+                <td>
+                  <form action="yonetim.php" method="post" style="margin:0;">
+                    <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+                    <input type="hidden" name="urun_id" value="3">
+                    <button type="submit" name="urun_sil" value="1" class="btn btn-tehlike">Sil</button>
                   </form>
                 </td>
               </tr>
