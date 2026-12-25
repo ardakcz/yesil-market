@@ -7,83 +7,139 @@
   <link rel="stylesheet" href="stil.css">
 </head>
 <body>
-  <div class="teslimat-bandi">
-    🚚 500 TL ve üzeri siparişlerde TESLİMAT ÜCRETSİZ · 500 TL altına 50 TL teslimat ücreti
+  <div class="teslimat-bandi" role="status">
+    500 TL ve üzeri siparişlerde teslimat ücretsizdir · 500 TL altına 50 TL teslimat ücreti uygulanır
   </div>
 
   <header class="ust-bant">
     <div class="kapsayici ust-bant-ic">
       <a class="marka" href="index.html">
-        <span class="marka-logo" aria-hidden="true">🥬</span>
+        <span class="marka-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
         <span>
           <span class="marka-baslik">Yeşil Market</span>
           <span class="marka-alt">Ramazan Bey · Mahalle Manavı</span>
         </span>
       </a>
+
       <nav aria-label="Ana menü">
         <ul class="ana-menu">
-          <li><a href="index.html">🛒 Ürünler</a></li>
-          <li><a href="sepet.html">🧺 Sepetim</a></li>
-          <li><a href="giris-kayit.html" aria-current="page">👤 Giriş / Kayıt</a></li>
-          <li><a href="yonetim.html">⚙️ Manav Paneli</a></li>
-          <li><button type="button" class="yazi-boyut-btn" id="yazi-buyut-btn" aria-pressed="false">A+ Yazıyı Büyüt</button></li>
+          <li>
+            <a class="nav-link" href="index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Ürünler</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="sepet.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              <span>Sepetim</span>
+              <span class="sepet-rozet" id="menu-sepet-sayi">2</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="giris-kayit.html" id="menu-hesap-link" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span id="menu-hesap-etiket">Giriş / Kayıt</span>
+            </a>
+          </li>
+          <!-- PHP birleştirmede: yalnızca $_SESSION['kullanici_rol'] === 'yonetici' olduğunda gösterilir -->
+          <li data-yonetici-link hidden>
+            <a class="nav-link" href="yonetim.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Manav Paneli</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="yazi-boyut-btn" id="yazi-boyut-btn" aria-pressed="false">
+              A- Yazıyı Küçült
+            </button>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="kapsayici">
-    <h1>Hesabınıza Giriş Yapın veya Üye Olun</h1>
-    <p>Adresinizi her seferinde tekrar yazmamak ve geçmiş siparişlerinizi görmek için hesabınızı kullanabilirsiniz.</p>
+    <h1 class="sayfa-baslik">Hesabınıza Giriş Yapın veya Üye Olun</h1>
+    <p class="sayfa-alt-yazi">Giriş yaptığınızda adınız, telefon numaranız ve adresiniz sipariş ekranında otomatik olarak doldurulur.</p>
 
-    <div class="iki-kart">
-      <!-- Giriş Formu -->
+    <div id="hesap-bildirim" class="bildirim" hidden role="status" aria-live="polite"></div>
+
+    <!-- Giriş Yapmış Kullanıcı Görünümü -->
+    <section class="panel" id="oturum-acik-panel" hidden>
+      <div class="hesap-bilgi-seridi">
+        <div>
+          <h2 id="oturum-ad" style="margin-bottom:0.25rem;"></h2>
+          <p id="oturum-detay" style="margin:0;color:var(--metin-soluk);font-size:0.9em;"></p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a class="btn btn-ikincil" href="sepet.html">Sepete Git</a>
+          <a class="btn btn-ana" href="yonetim.html" data-yonetici-link hidden>Manav Paneli</a>
+          <form action="giris-kayit.php" method="post" id="cikis-formu" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+            <button type="submit" name="cikis" value="1" class="btn btn-tehlike">Çıkış Yap</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Giriş / Kayıt Formları -->
+    <div class="iki-kart" id="giris-kayit-formlari">
       <section class="panel" aria-labelledby="giris-baslik">
-        <h2 id="giris-baslik" style="margin-top:0;">Giriş Yap</h2>
-        <form action="giris.php" method="POST">
+        <h2 id="giris-baslik">Giriş Yap</h2>
+        <form action="giris-kayit.php" method="post" id="giris-formu">
           <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
 
           <div class="form-grup" style="margin-bottom:1rem;">
-            <label for="giris-eposta">E-posta Adresiniz</label>
-            <input class="form-kontrol" type="email" id="giris-eposta" name="eposta" required autocomplete="email">
+            <label for="giris_eposta">E-posta Adresiniz</label>
+            <input class="form-kontrol" type="email" id="giris_eposta" name="eposta" required autocomplete="email">
           </div>
 
           <div class="form-grup" style="margin-bottom:1.25rem;">
-            <label for="giris-sifre">Şifreniz</label>
-            <input class="form-kontrol" type="password" id="giris-sifre" name="sifre" required autocomplete="current-password">
+            <label for="giris_sifre">Şifreniz</label>
+            <input class="form-kontrol" type="password" id="giris_sifre" name="sifre" required autocomplete="current-password">
           </div>
 
-          <button type="submit" class="btn btn-ana" style="width:100%;">Giriş Yap</button>
+          <button type="submit" name="giris" value="1" class="btn btn-ana" style="width:100%;">Giriş Yap</button>
         </form>
       </section>
 
-      <!-- Kayıt Formu (PHP: password_hash ile saklanacak) -->
       <section class="panel" aria-labelledby="kayit-baslik">
-        <h2 id="kayit-baslik" style="margin-top:0;">Yeni Üyelik Oluştur</h2>
-        <form action="kayit.php" method="POST">
+        <h2 id="kayit-baslik">Yeni Üyelik Oluştur</h2>
+        <form action="giris-kayit.php" method="post" id="kayit-formu">
           <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
 
           <div class="form-grup" style="margin-bottom:1rem;">
-            <label for="kayit-ad">Adınız Soyadınız</label>
-            <input class="form-kontrol" type="text" id="kayit-ad" name="ad_soyad" required autocomplete="name">
+            <label for="kayit_ad">Adınız Soyadınız</label>
+            <input class="form-kontrol" type="text" id="kayit_ad" name="ad_soyad" required autocomplete="name">
           </div>
 
           <div class="form-grup" style="margin-bottom:1rem;">
-            <label for="kayit-eposta">E-posta Adresiniz</label>
-            <input class="form-kontrol" type="email" id="kayit-eposta" name="eposta" required autocomplete="email">
+            <label for="kayit_eposta">E-posta Adresiniz</label>
+            <input class="form-kontrol" type="email" id="kayit_eposta" name="eposta" required autocomplete="email">
           </div>
 
           <div class="form-grup" style="margin-bottom:1rem;">
-            <label for="kayit-telefon">Telefon Numaranız</label>
-            <input class="form-kontrol" type="tel" id="kayit-telefon" name="telefon" required autocomplete="tel">
+            <label for="kayit_telefon">Telefon Numaranız</label>
+            <input class="form-kontrol" type="tel" id="kayit_telefon" name="telefon" required autocomplete="tel" placeholder="05XX XXX XX XX">
+          </div>
+
+          <div class="form-grup" style="margin-bottom:1rem;">
+            <label for="kayit_adres">Teslimat Adresiniz (İsteğe Bağlı)</label>
+            <textarea class="form-kontrol" id="kayit_adres" name="adres" rows="2" autocomplete="street-address" placeholder="Mahalle, sokak, bina ve daire no"></textarea>
           </div>
 
           <div class="form-grup" style="margin-bottom:1.25rem;">
-            <label for="kayit-sifre">Şifre Belirleyin (En az 6 karakter)</label>
-            <input class="form-kontrol" type="password" id="kayit-sifre" name="sifre" minlength="6" required autocomplete="new-password">
+            <label for="kayit_sifre">Şifre Belirleyin (En az 6 karakter)</label>
+            <input class="form-kontrol" type="password" id="kayit_sifre" name="sifre" minlength="6" required autocomplete="new-password">
           </div>
 
-          <button type="submit" class="btn btn-ana" style="width:100%;">Kayıt Ol</button>
+          <button type="submit" name="kayit" value="1" class="btn btn-ana" style="width:100%;">Kayıt Ol</button>
         </form>
       </section>
     </div>
@@ -92,7 +148,7 @@
   <footer class="alt-bilgi">
     <div class="kapsayici alt-bilgi-ic">
       <div><strong>Yeşil Market — Ramazan Bey Mahalle Manavı</strong></div>
-      <div>Tasarım: Arda Kaçmaz · Takım Leylak</div>
+      <div>Her gün 08:30 – 20:30 arası mahalleye eve teslim.</div>
     </div>
   </footer>
 
