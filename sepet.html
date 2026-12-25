@@ -8,38 +8,70 @@
 </head>
 <body>
   <div class="teslimat-bandi" role="status">
-    🚚 500 TL ve üzeri siparişlerde TESLİMAT ÜCRETSİZ · 500 TL altına 50 TL teslimat ücreti
+    500 TL ve üzeri siparişlerde teslimat ücretsizdir · 500 TL altına 50 TL teslimat ücreti uygulanır
   </div>
 
   <header class="ust-bant">
     <div class="kapsayici ust-bant-ic">
       <a class="marka" href="index.html">
-        <span class="marka-logo" aria-hidden="true">🥬</span>
+        <span class="marka-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
         <span>
           <span class="marka-baslik">Yeşil Market</span>
           <span class="marka-alt">Ramazan Bey · Mahalle Manavı</span>
         </span>
       </a>
+
       <nav aria-label="Ana menü">
         <ul class="ana-menu">
-          <li><a href="index.html">🛒 Ürünler</a></li>
-          <li><a href="sepet.html" aria-current="page">🧺 Sepetim <span class="sepet-rozet" id="menu-sepet-sayi">2</span></a></li>
-          <li><a href="giris-kayit.html">👤 Giriş / Kayıt</a></li>
-          <li><a href="yonetim.html">⚙️ Manav Paneli</a></li>
-          <li><button type="button" class="yazi-boyut-btn" id="yazi-buyut-btn" aria-pressed="false">A+ Yazıyı Büyüt</button></li>
+          <li>
+            <a class="nav-link" href="index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Ürünler</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="sepet.html" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              <span>Sepetim</span>
+              <span class="sepet-rozet" id="menu-sepet-sayi">2</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="giris-kayit.html" id="menu-hesap-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span id="menu-hesap-etiket">Giriş / Kayıt</span>
+            </a>
+          </li>
+          <!-- PHP birleştirmede: yalnızca $_SESSION['kullanici_rol'] === 'yonetici' olduğunda gösterilir -->
+          <li data-yonetici-link hidden>
+            <a class="nav-link" href="yonetim.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Manav Paneli</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="yazi-boyut-btn" id="yazi-boyut-btn" aria-pressed="false">
+              A- Yazıyı Küçült
+            </button>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="kapsayici">
-    <h1>Sepetim ve Teslimat Bilgileri</h1>
-    <p>Sepetiniz oturumda (<code>$_SESSION['sepet']</code>) güvenle saklanır. Siparişi onayladığınızda veritabanına kaydedilir.</p>
+    <h1 class="sayfa-baslik">Sepetim ve Teslimat Bilgileri</h1>
+
+    <div id="sepet-bildirim" class="bildirim" hidden role="status" aria-live="polite"></div>
 
     <div class="sepet-duzen">
-      <!-- Sol: Sepet Ürünleri Tablosu -->
       <section class="panel" aria-labelledby="sepet-tablo-baslik">
-        <h2 id="sepet-tablo-baslik" style="margin-top:0;">Seçtiğiniz Ürünler</h2>
+        <h2 id="sepet-tablo-baslik">Seçtiğiniz Ürünler</h2>
 
         <div class="tablo-sarici">
           <table class="veri-tablosu">
@@ -53,30 +85,29 @@
               </tr>
             </thead>
             <tbody id="sepet-govde">
-              <!-- Müşteri dosyasındaki örnek sepet: 2 kg Domates + 1 kg Elma = 150 TL + 50 TL = 200 TL -->
               <tr>
                 <td><strong>Domates</strong></td>
-                <td>45 TL/kg</td>
-                <td>2 kg</td>
-                <td><strong>90 TL</strong></td>
+                <td>45,00 TL/kg</td>
+                <td>2,0 kg</td>
+                <td><strong>90,00 TL</strong></td>
                 <td>
-                  <form action="sepet-sil.php" method="POST">
+                  <form action="sepet.php" method="post" style="margin:0;">
                     <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
                     <input type="hidden" name="urun_id" value="1">
-                    <button type="submit" class="btn btn-tehlike" data-sil-id="1">Çıkar</button>
+                    <button type="submit" name="cikar" value="1" class="btn btn-tehlike" data-sil-id="1">Çıkar</button>
                   </form>
                 </td>
               </tr>
               <tr>
                 <td><strong>Elma (Amasya)</strong></td>
-                <td>60 TL/kg</td>
-                <td>1 kg</td>
-                <td><strong>60 TL</strong></td>
+                <td>60,00 TL/kg</td>
+                <td>1,0 kg</td>
+                <td><strong>60,00 TL</strong></td>
                 <td>
-                  <form action="sepet-sil.php" method="POST">
+                  <form action="sepet.php" method="post" style="margin:0;">
                     <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
                     <input type="hidden" name="urun_id" value="3">
-                    <button type="submit" class="btn btn-tehlike" data-sil-id="3">Çıkar</button>
+                    <button type="submit" name="cikar" value="1" class="btn btn-tehlike" data-sil-id="3">Çıkar</button>
                   </form>
                 </td>
               </tr>
@@ -84,56 +115,60 @@
           </table>
         </div>
 
-        <p style="margin-top:1.25rem;">
-          <a class="btn btn-ikincil" href="index.html">← Alışverişe Devam Et</a>
-        </p>
+        <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a class="btn btn-ikincil" href="index.html">Alışverişe Devam Et</a>
+          <form action="sepet.php" method="post" id="sepet-temizle-form" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+            <button type="submit" name="temizle" value="1" class="btn btn-tehlike">Sepeti Temizle</button>
+          </form>
+        </div>
       </section>
 
-      <!-- Sağ: Toplam Hesabı ve Sipariş Onay Formu -->
       <aside class="panel" aria-labelledby="ozet-baslik">
-        <h2 id="ozet-baslik" style="margin-top:0;">Sipariş Özeti</h2>
+        <h2 id="ozet-baslik">Sipariş Özeti</h2>
 
         <div class="ozet-satir">
           <span>Ürünler Toplamı</span>
-          <strong id="urun-toplam">150 TL</strong>
+          <strong id="urun-toplam">150,00 TL</strong>
         </div>
         <div class="ozet-satir">
           <span>Teslimat Ücreti</span>
-          <strong id="teslimat-ucreti">50 TL</strong>
+          <strong id="teslimat-ucreti">50,00 TL</strong>
         </div>
         <div class="ozet-toplam">
           <span>Genel Toplam</span>
-          <span id="genel-toplam">200 TL</span>
+          <span id="genel-toplam">200,00 TL</span>
         </div>
 
         <div class="teslimat-bilgi-kutu" id="teslimat-durum">
-          Ücretsiz teslimat için sepetinize <strong>350 TL</strong> daha ürün ekleyebilirsiniz.
+          Ücretsiz teslimat için sepetinize <strong>350,00 TL</strong> daha ürün ekleyebilirsiniz.
         </div>
 
-        <form action="siparis-ver.php" method="POST">
+        <!-- PHP birleştirmede: oturumdaki kullanıcının ad_soyad, telefon ve adres değerleri otomatik value olarak basılır -->
+        <form action="sepet.php" method="post" id="siparis-formu">
           <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
 
           <div class="form-grup" style="margin-bottom:1rem;">
-            <label for="ad-soyad">Adınız Soyadınız</label>
-            <input class="form-kontrol" type="text" id="ad-soyad" name="ad_soyad" required placeholder="Örn: Ayşe Yılmaz">
+            <label for="ad_soyad">Adınız Soyadınız</label>
+            <input class="form-kontrol" type="text" id="ad_soyad" name="ad_soyad" required autocomplete="name" placeholder="Örn: Ayşe Yılmaz">
           </div>
 
           <div class="form-grup" style="margin-bottom:1rem;">
             <label for="telefon">Telefon Numaranız</label>
-            <input class="form-kontrol" type="tel" id="telefon" name="telefon" required placeholder="05XX XXX XX XX">
+            <input class="form-kontrol" type="tel" id="telefon" name="telefon" required autocomplete="tel" placeholder="05XX XXX XX XX">
           </div>
 
           <div class="form-grup" style="margin-bottom:1rem;">
             <label for="adres">Teslimat Adresi (Mahalle, Sokak, Daire)</label>
-            <textarea class="form-kontrol" id="adres" name="adres" rows="3" required placeholder="Örn: Çınar Mah. 4. Sokak No:12 Daire:3"></textarea>
+            <textarea class="form-kontrol" id="adres" name="adres" rows="3" required autocomplete="street-address" placeholder="Örn: Çınar Mah. 4. Sokak No:12 Daire:3"></textarea>
           </div>
 
           <div class="form-grup" style="margin-bottom:1.25rem;">
-            <label for="not">Ramazan Bey'e Not (İsteğe Bağlı)</label>
-            <input class="form-kontrol" type="text" id="not" name="siparis_notu" placeholder="Örn: Zile basın, kapıda ödeme">
+            <label for="siparis_notu">Ramazan Bey'e Not (İsteğe Bağlı)</label>
+            <input class="form-kontrol" type="text" id="siparis_notu" name="siparis_notu" placeholder="Örn: Zile basın, kapıda ödeme">
           </div>
 
-          <button type="submit" class="btn btn-ana" style="width:100%;">✅ Siparişi Onayla</button>
+          <button type="submit" name="siparis_ver" value="1" class="btn btn-ana" style="width:100%;">Siparişi Onayla</button>
         </form>
       </aside>
     </div>
@@ -142,7 +177,7 @@
   <footer class="alt-bilgi">
     <div class="kapsayici alt-bilgi-ic">
       <div><strong>Yeşil Market — Ramazan Bey Mahalle Manavı</strong></div>
-      <div>Tasarım: Arda Kaçmaz · Takım Leylak</div>
+      <div>Her gün 08:30 – 20:30 arası mahalleye eve teslim.</div>
     </div>
   </footer>
 
