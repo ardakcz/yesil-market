@@ -1,22 +1,17 @@
-# Yeşil Market — Mahalle Manavı Online Sipariş Uygulaması (Takım Leylek)
+# Yeşil Market — Arayüz ve Tasarım Deposu (Takım Leylak)
 
 - **Ders:** İnternet Programcılığı I (2026-2027 Güz)
-- **Öğrenci & Rol:** Arda Kaçmaz (`222503074`) — Tasarımcı (Yaşlı/aile dostu büyük puntolu arayüz + PHP entegrasyon şablonları)
-- **Canlı Arayüz Önizlemesi (GitHub Pages):** https://ardakcz.github.io/yesil-market/
+- **Tasarımcı:** Arda Kaçmaz (`222503074`)
+- **Canlı Arayüz Önizlemesi:** https://ardakcz.github.io/yesil-market/
+- **Not:** Bu depo yalnızca **HTML, CSS ve JS arayüz/tasarım** katmanını içerir. Veritabanı ve PHP kodları kodcu (Cemre Dağlı) deposundadır; tüm parçalar proje yöneticisi (Sinan Timur) deposunda birleştirilecektir.
 
-## Ne Yapar?
-Mahalle manavı Ramazan Bey'in müşterilerinin (özellikle mahalledeki aileler ve yaşlılar) telefonla karışıklık yaşamadan kilo fiyatlarını görerek sepete ürün ekleyip eve sipariş vermesini sağlar. **500 TL altı siparişlerde otomatik 50 TL teslimat ücreti**, 500 TL ve üzerinde **ücretsiz teslimat** hesaplanır.
+## Tasarım Özellikleri
+- **Yaşlı ve Aile Dostu Varsayılan Büyük Yazı:** Sayfa doğrudan **22px** büyük punto ile açılır; isteyen kullanıcı üst menüden **`A- Yazıyı Küçült`** düğmesiyle 17px standart boyuta geçebilir (tercih tüm sayfalarda hatırlanır).
+- **Profesyonel, Emojisiz Arayüz:** Üst menüde tek tip çizgisel SVG simgeler, butonlarda (`Ara`, `Sepete Ekle`, `Siparişi Onayla`, `Ürünü Kaydet`) sade ve yüksek kontrastlı metin kullanılmıştır.
+- **Manav Paneli Rol Koruması:** `Manav Paneli` menü bağlantısı ve yönetim içeriği yalnızca manav yöneticisinin hesabıyla giriş yapıldığında görünür olur.
+- **Otomatik Bilgi Doldurma:** Giriş yapmış kullanıcıların `ad_soyad`, `telefon` ve `adres` bilgileri `sepet.html` sipariş formunda otomatik olarak doldurulur.
+- **Kodcu PHP / Veritabanı Alan Uyumu:** Tüm form `action`, `method` ve `name` nitelikleri kodcunun `index.php`, `sepet.php`, `giris-kayit.php` ve `yonetim.php` dosyalarıyla birebir eşlenmiştir (`tasarim-ve-entegrasyon-notlari.md`).
 
-## Hafta 14 Proje Kontrol Listesi
-1. **Canlı Önizleme:** GitHub Pages üzerinden erişilebilir (`index.html`, `sepet.html`, `giris-kayit.html`, `yonetim.html`).
-2. **Kayıt, Giriş, Çıkış:** `giris-kayit.html` + `password_hash` / `password_verify` entegrasyonuna hazır yapı.
-3. **İlişkili Tablolar ve JOIN:** `veritabani.sql` içinde 4 ilişkili tablo (`kullanicilar`, `urunler`, `siparisler`, `siparis_kalemleri`).
-4. **CRUD (Silme POST + Token):** `yonetim.html` içinde ürün ekle, düzenle ve `POST` + `csrf_token` ile silme formları.
-5. **Arama, Filtre, Sayfalama ve Resim Yükleme:** `index.html`'de arama/kategori/sıralama + sayfalama; `yonetim.html`'de resim yükleme (`multipart/form-data`).
-6. **Güvenlik (`prepare`, `e()`, CSRF):** `fonksiyonlar.php` içinde `e()` XSS kaçışı, `csrf_token()` / `csrf_dogrula()` ve sunucu tarafı `teslimat_hesapla()`.
-7. **Depoda Şifre Yok:** `ayarlar.php` `.gitignore`'dadır; yalnızca şifresiz `ayarlar.ornek.php` ve `veritabani.sql` depodadır.
-
-## Kurulum
-1. `veritabani.sql` dosyasını phpMyAdmin üzerinden içe aktarın.
-2. `ayarlar.ornek.php` dosyasını `ayarlar.php` olarak kopyalayıp yerel veritabanı bilgilerinizi girin.
-3. Arayüzü sunucusuz test etmek için doğrudan `index.html` dosyasını tarayıcıda açabilirsiniz (`sepet-onizleme.js` ile 500 TL / 50 TL teslimat hesabı canlı çalışır).
+## Statik Önizleme Test Hesapları (`sepet-onizleme.js`)
+- **Manav Yöneticisi (`Manav Paneli` açılır):** `ramazan@yesilmarket.com` / `123456`
+- **Kayıtlı Müşteri (Sepet bilgileri otomatik dolar):** `ayse@ornek.com` / `123456`
