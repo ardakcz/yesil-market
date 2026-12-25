@@ -10,20 +10,48 @@
   <header class="ust-bant">
     <div class="kapsayici ust-bant-ic">
       <a class="marka" href="index.html">
-        <span class="marka-logo" aria-hidden="true">🥬</span>
+        <span class="marka-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </span>
         <span>
           <span class="marka-baslik">Yeşil Market — Yönetim</span>
           <span class="marka-alt">Ramazan Bey Ürün ve Sipariş Ekranı</span>
         </span>
       </a>
+
       <nav aria-label="Yönetim menüsü">
         <ul class="ana-menu">
-          <li><a href="index.html">🛒 Mağazaya Dön</a></li>
-          <li><a href="yonetim.html" aria-current="page">⚙️ Manav Paneli</a></li>
           <li>
-            <form action="cikis.php" method="POST" style="margin:0;">
+            <a class="nav-link" href="index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Mağaza</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="sepet.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              <span>Sepetim</span>
+              <span class="sepet-rozet" id="menu-sepet-sayi">2</span>
+            </a>
+          </li>
+          <li data-yonetici-link>
+            <a class="nav-link" href="yonetim.html" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Manav Paneli</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="yazi-boyut-btn" id="yazi-boyut-btn" aria-pressed="false">
+              A- Yazıyı Küçült
+            </button>
+          </li>
+          <li>
+            <form action="giris-kayit.php" method="post" id="cikis-formu" style="margin:0;">
               <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
-              <button type="submit" class="btn btn-ikincil">Çıkış Yap</button>
+              <button type="submit" name="cikis" value="1" class="btn btn-ikincil">Çıkış Yap</button>
             </form>
           </li>
         </ul>
@@ -32,135 +60,162 @@
   </header>
 
   <main class="kapsayici">
-    <h1>Manav Yönetim Paneli</h1>
-    <p>Not: Bu sayfa PHP tarafında <code>$_SESSION['rol'] === 'yonetici'</code> kontrolü ile korunmalıdır (gizli sekmede girişsiz açılmamalıdır).</p>
+    <h1 class="sayfa-baslik">Manav Yönetim Paneli</h1>
 
-    <!-- Yeni Ürün Ekleme Formu (Resim yükleme dahil) -->
-    <section class="panel" aria-labelledby="urun-ekle-baslik">
-      <h2 id="urun-ekle-baslik" style="margin-top:0;">Yeni Ürün Ekle</h2>
-      <form action="urun-ekle.php" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+    <!-- Yönetici Girişi Yoksa Gösterilecek Ekran -->
+    <section class="panel yetki-uyari" id="yonetim-yetki-uyari" hidden>
+      <h2>Yönetici Girişi Gerekli</h2>
+      <p class="sayfa-alt-yazi">Bu sayfa yalnızca manav yöneticisinin hesabıyla giriş yapıldığında açılır.</p>
+      <a class="btn btn-ana" href="giris-kayit.html">Yönetici Girişi Yap</a>
+    </section>
 
-        <div class="iki-kart" style="margin:0 0 1rem;">
-          <div class="form-grup">
-            <label for="urun-ad">Ürün Adı</label>
-            <input class="form-kontrol" type="text" id="urun-ad" name="ad" required placeholder="Örn: Elma (Amasya)">
-          </div>
-
-          <div class="form-grup">
-            <label for="urun-kategori">Kategori</label>
-            <select class="form-kontrol" id="urun-kategori" name="kategori" required>
-              <option value="sebze">Sebze</option>
-              <option value="meyve">Meyve</option>
-              <option value="yesillik">Yeşillik</option>
-            </select>
-          </div>
-
-          <div class="form-grup">
-            <label for="urun-fiyat">Kilo Fiyatı (TL)</label>
-            <input class="form-kontrol" type="number" step="0.5" min="1" id="urun-fiyat" name="kilo_fiyati" required placeholder="60">
-          </div>
-
-          <div class="form-grup">
-            <label for="urun-resim">Ürün Fotoğrafı (JPG / PNG / WebP)</label>
-            <input class="form-kontrol" type="file" id="urun-resim" name="resim" accept="image/jpeg,image/png,image/webp">
-          </div>
+    <!-- Yönetici Girişi Yapıldığında Aktif Olan Panel -->
+    <div id="yonetim-icerik">
+      <!-- Gelen Siparişler (Kodcu PHP uyumlu alanlar: siparis_id, durum, durum_guncelle) -->
+      <section class="panel" aria-labelledby="siparisler-baslik">
+        <h2 id="siparisler-baslik">Son Gelen Siparişler</h2>
+        <div class="tablo-sarici">
+          <table class="veri-tablosu">
+            <thead>
+              <tr>
+                <th scope="col">Sipariş No</th>
+                <th scope="col">Müşteri</th>
+                <th scope="col">Telefon / Adres</th>
+                <th scope="col">Tutar</th>
+                <th scope="col">Durum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1024</td>
+                <td>Ayşe Yılmaz</td>
+                <td>0532 000 00 00<br><small>Çınar Mah. 4. Sokak No:12</small></td>
+                <td><strong>200,00 TL</strong></td>
+                <td>
+                  <form action="yonetim.php" method="post" style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;margin:0;">
+                    <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+                    <input type="hidden" name="siparis_id" value="1024">
+                    <select class="form-kontrol" name="durum" aria-label="Sipariş durumu">
+                      <option value="hazirlaniyor" selected>Hazırlanıyor</option>
+                      <option value="yolda">Yolda</option>
+                      <option value="teslim_edildi">Teslim Edildi</option>
+                    </select>
+                    <button type="submit" name="durum_guncelle" value="1" class="btn btn-ikincil">Kaydet</button>
+                  </form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </section>
 
-        <button type="submit" class="btn btn-ana">➕ Ürünü Kaydet</button>
-      </form>
-    </section>
+      <!-- Yeni Ürün Ekle (Kodcu PHP uyumlu alanlar: ad, kategori, kilo_fiyati, aciklama, resim, urun_ekle) -->
+      <section class="panel" aria-labelledby="urun-ekle-baslik">
+        <h2 id="urun-ekle-baslik">Yeni Ürün Ekle</h2>
+        <form action="yonetim.php" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
 
-    <!-- Mevcut Ürünler Listesi (Düzenle + POST/CSRF ile Sil) -->
-    <section class="panel" aria-labelledby="mevcut-urunler-baslik">
-      <h2 id="mevcut-urunler-baslik" style="margin-top:0;">Mevcut Ürünler</h2>
-      <div class="tablo-sarici">
-        <table class="veri-tablosu">
-          <thead>
-            <tr>
-              <th scope="col">ID</th>
-              <th scope="col">Ürün Adı</th>
-              <th scope="col">Kategori</th>
-              <th scope="col">Kilo Fiyatı</th>
-              <th scope="col">İşlemler</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td><strong>Domates</strong></td>
-              <td>Sebze</td>
-              <td>45 TL/kg</td>
-              <td style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                <a class="btn btn-ikincil" href="urun-duzenle.php?id=1">Düzenle</a>
-                <form action="urun-sil.php" method="POST" style="margin:0;">
-                  <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
-                  <input type="hidden" name="id" value="1">
-                  <button type="submit" class="btn btn-tehlike">Sil</button>
-                </form>
-              </td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td><strong>Salatalık</strong></td>
-              <td>Sebze</td>
-              <td>35 TL/kg</td>
-              <td style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                <a class="btn btn-ikincil" href="urun-duzenle.php?id=2">Düzenle</a>
-                <form action="urun-sil.php" method="POST" style="margin:0;">
-                  <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
-                  <input type="hidden" name="id" value="2">
-                  <button type="submit" class="btn btn-tehlike">Sil</button>
-                </form>
-              </td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td><strong>Elma (Amasya)</strong></td>
-              <td>Meyve</td>
-              <td>60 TL/kg</td>
-              <td style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                <a class="btn btn-ikincil" href="urun-duzenle.php?id=3">Düzenle</a>
-                <form action="urun-sil.php" method="POST" style="margin:0;">
-                  <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
-                  <input type="hidden" name="id" value="3">
-                  <button type="submit" class="btn btn-tehlike">Sil</button>
-                </form>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+          <div class="iki-kart" style="margin:0 0 1rem;">
+            <div class="form-grup">
+              <label for="ad">Ürün Adı</label>
+              <input class="form-kontrol" type="text" id="ad" name="ad" required placeholder="Örn: Elma (Amasya)">
+            </div>
 
-    <!-- Gelen Siparişler (JOIN ile siparisler + kullanicilar) -->
-    <section class="panel" aria-labelledby="siparisler-baslik">
-      <h2 id="siparisler-baslik" style="margin-top:0;">Son Gelen Siparişler</h2>
-      <div class="tablo-sarici">
-        <table class="veri-tablosu">
-          <thead>
-            <tr>
-              <th scope="col">Sipariş No</th>
-              <th scope="col">Müşteri</th>
-              <th scope="col">Ürünler</th>
-              <th scope="col">Teslimat</th>
-              <th scope="col">Toplam</th>
-              <th scope="col">Durum</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>#1024</td>
-              <td>Ayşe Yılmaz</td>
-              <td>2 kg Domates, 1 kg Elma</td>
-              <td>50 TL</td>
-              <td><strong>200 TL</strong></td>
-              <td>Hazırlanıyor</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+            <div class="form-grup">
+              <label for="kategori">Kategori</label>
+              <select class="form-kontrol" id="kategori" name="kategori" required>
+                <option value="sebze">Sebze</option>
+                <option value="meyve">Meyve</option>
+                <option value="yesillik">Yeşillik</option>
+              </select>
+            </div>
+
+            <div class="form-grup">
+              <label for="kilo_fiyati">Kilo Fiyatı (TL)</label>
+              <input class="form-kontrol" type="number" step="0.5" min="0.5" id="kilo_fiyati" name="kilo_fiyati" required placeholder="60">
+            </div>
+
+            <div class="form-grup">
+              <label for="aciklama">Açıklama</label>
+              <input class="form-kontrol" type="text" id="aciklama" name="aciklama" placeholder="Örn: Günlük taze ürün">
+            </div>
+
+            <div class="form-grup">
+              <label for="resim">Ürün Fotoğrafı (JPG / PNG / WebP)</label>
+              <input class="form-kontrol" type="file" id="resim" name="resim" accept="image/jpeg,image/png,image/webp">
+            </div>
+          </div>
+
+          <button type="submit" name="urun_ekle" value="1" class="btn btn-ana">Ürünü Kaydet</button>
+        </form>
+      </section>
+
+      <!-- Mevcut Ürünler (Kodcu PHP uyumlu alanlar: urun_id, kilo_fiyati, aktif, fiyat_guncelle) -->
+      <section class="panel" aria-labelledby="mevcut-urunler-baslik">
+        <h2 id="mevcut-urunler-baslik">Mevcut Ürünler</h2>
+        <div class="tablo-sarici">
+          <table class="veri-tablosu">
+            <thead>
+              <tr>
+                <th scope="col">Ürün</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Fiyat / Durum Güncelle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Domates</strong></td>
+                <td>Sebze</td>
+                <td>
+                  <form action="yonetim.php" method="post" style="display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap;margin:0;">
+                    <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+                    <input type="hidden" name="urun_id" value="1">
+                    <input class="form-kontrol" type="number" name="kilo_fiyati" step="0.5" min="0.5" value="45" style="max-width:120px;" aria-label="Domates kilo fiyatı"> TL
+                    <label><input type="checkbox" name="aktif" checked> Aktif</label>
+                    <button type="submit" name="fiyat_guncelle" value="1" class="btn btn-ikincil">Güncelle</button>
+                  </form>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Salatalık</strong></td>
+                <td>Sebze</td>
+                <td>
+                  <form action="yonetim.php" method="post" style="display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap;margin:0;">
+                    <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+                    <input type="hidden" name="urun_id" value="2">
+                    <input class="form-kontrol" type="number" name="kilo_fiyati" step="0.5" min="0.5" value="35" style="max-width:120px;" aria-label="Salatalık kilo fiyatı"> TL
+                    <label><input type="checkbox" name="aktif" checked> Aktif</label>
+                    <button type="submit" name="fiyat_guncelle" value="1" class="btn btn-ikincil">Güncelle</button>
+                  </form>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Elma (Amasya)</strong></td>
+                <td>Meyve</td>
+                <td>
+                  <form action="yonetim.php" method="post" style="display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap;margin:0;">
+                    <input type="hidden" name="csrf_token" value="CSRF_TOKEN_BURAYA">
+                    <input type="hidden" name="urun_id" value="3">
+                    <input class="form-kontrol" type="number" name="kilo_fiyati" step="0.5" min="0.5" value="60" style="max-width:120px;" aria-label="Elma kilo fiyatı"> TL
+                    <label><input type="checkbox" name="aktif" checked> Aktif</label>
+                    <button type="submit" name="fiyat_guncelle" value="1" class="btn btn-ikincil">Güncelle</button>
+                  </form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-ic">
+      <div><strong>Yeşil Market — Ramazan Bey Mahalle Manavı</strong></div>
+      <div>Her gün 08:30 – 20:30 arası mahalleye eve teslim.</div>
+    </div>
+  </footer>
+
+  <script src="sepet-onizleme.js"></script>
 </body>
 </html>
