@@ -1,5 +1,0 @@
-ayarlar.php
-uploads/*
-!uploads/.gitkeep
-.env
-*.log
