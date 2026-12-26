@@ -647,3 +647,27 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Mobil yatay taşma düzeltmesi */
+.sepet-duzen > *,
+.iki-kart > *,
+.panel {
+  min-width: 0;
+}
+
+.tablo-sarici {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 680px) {
+  .iki-kart {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 1.1rem;
+  }
+}
